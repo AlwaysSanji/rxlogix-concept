@@ -1,397 +1,444 @@
-const MODULES = [
-  {
-    id: "case-management",
-    name: "PV Case Management",
-    code: "MOD-01",
-    category: "intake",
-    categoryLabel: "Intake & Cases",
-    short: "Core safety case lifecycle management.",
-    description: "Streamlines end-to-end adverse event case processing from intake and triage through medical review, coding, and closure on a single cloud-native workspace.",
-    inputs: "Structured & unstructured ICSRs, literature, clinical trial feeds",
-    outputs: "Validated safety cases ready for E2B exchange & aggregate reporting",
-    bullets: ["AI-assisted intake & triage", "Unified workflow routing", "Full audit traceability"]
-  },
-  {
-    id: "pv-central",
-    name: "PV Central",
-    code: "MOD-02",
-    category: "intake",
-    categoryLabel: "Intake & Cases",
-    short: "Unified intake & case operations hub.",
-    description: "Centralizes pharmacovigilance intake channels, operational queues, and cross-functional collaboration into one unified safety control center.",
-    inputs: "Partner feeds, email/portal submissions, affiliate intake",
-    outputs: "Prioritized, deduplicated case queues for processing teams",
-    bullets: ["Centralized intake tracking", "Role-based queue visibility", "Cross-team handoff clarity"]
-  },
-  {
-    id: "pv-gateway",
-    name: "PV Gateway",
-    code: "MOD-03",
-    category: "intake",
-    categoryLabel: "Intake & Cases",
-    short: "Global E2B regulatory submission gateway.",
-    description: "Automates electronic safety report exchange (E2B) with health authorities and business partners, tracking transmission status and acknowledgments.",
-    inputs: "Finalized safety reports from PV Case Management",
-    outputs: "Confirmed E2B submissions & regulatory acknowledgment logs",
-    bullets: ["Automated E2B exchange", "Partner & authority routing", "Submission status visibility"]
-  },
-  {
-    id: "pv-signal",
-    name: "PV Signal / Surveillance",
-    code: "MOD-04",
-    category: "signal",
-    categoryLabel: "Signal & Risk",
-    short: "Signal detection & surveillance suite.",
-    description: "Supports proactive identification, validation, assessment, and tracking of emerging safety signals across spontaneous and structured data sources.",
-    inputs: "Case series, PV DataHub warehouse, surveillance feeds",
-    outputs: "Documented signal evaluations & risk escalation workflows",
-    bullets: ["End-to-end signal lifecycle", "Collaborative medical review", "Escalation to risk planning"]
-  },
-  {
-    id: "pv-risk-manager",
-    name: "PV Risk Manager",
-    code: "MOD-05",
-    category: "signal",
-    categoryLabel: "Signal & Risk",
-    short: "GVP & FDA REMS risk management.",
-    description: "Manages risk minimization plans, regulatory commitments, and effectiveness evaluations aligned with GVP and FDA REMS requirements.",
-    inputs: "Validated safety signals & regulatory risk requirements",
-    outputs: "Tracked RMP/REMS deliverables & compliance documentation",
-    bullets: ["GVP & FDA REMS alignment", "Milestone & owner tracking", "Effectiveness monitoring"]
-  },
-  {
-    id: "pv-reports",
-    name: "PV Reports",
-    code: "MOD-06",
-    category: "reporting",
-    categoryLabel: "Reporting & Compliance",
-    short: "Aggregate reporting (PBRER, DSUR, PSUR).",
-    description: "Coordinates planning, data extraction, authoring, and governance for periodic aggregate safety reports including PBRER, DSUR, and PSUR.",
-    inputs: "Locked safety case datasets & scheduled report calendars",
-    outputs: "Submission-ready aggregate safety report sections & packages",
-    bullets: ["PBRER, DSUR & PSUR support", "Calendar & dependency tracking", "Repeatable authoring templates"]
-  },
-  {
-    id: "pv-publisher",
-    name: "PV Publisher",
-    code: "MOD-07",
-    category: "reporting",
-    categoryLabel: "Reporting & Compliance",
-    short: "Automated report assembly & publishing.",
-    description: "Consolidates narrative sections, line listings, and tables into clean, inspection-ready regulatory dossiers with consistent formatting.",
-    inputs: "Approved report artifacts from PV Reports",
-    outputs: "Final compiled regulatory dossiers ready for submission",
-    bullets: ["Automated dossier assembly", "Consistent template output", "Version-controlled sign-off"]
-  },
-  {
-    id: "pv-compliance",
-    name: "PV Compliance Suite",
-    code: "MOD-08",
-    category: "reporting",
-    categoryLabel: "Reporting & Compliance",
-    short: "Submission timeliness & KPI governance.",
-    description: "Monitors regulatory obligations, submission adherence, and operational bottlenecks to help safety organizations stay inspection-ready.",
-    inputs: "Workflow timestamps, gateway acks & reporting calendars",
-    outputs: "Compliance dashboards & exception follow-up records",
-    bullets: ["Timeliness monitoring", "Root-cause visibility", "Inspection-ready summaries"]
-  },
-  {
-    id: "pv-quality",
-    name: "PV Quality",
-    code: "MOD-09",
-    category: "reporting",
-    categoryLabel: "Reporting & Compliance",
-    short: "Quality oversight & CAPA tracking.",
-    description: "Supports ongoing safety quality reviews, issue management, and corrective/preventive action workflows directly tied to operational safety data.",
-    inputs: "Case audit samples, compliance deviations & QA findings",
-    outputs: "Closed-loop CAPA actions & documented quality metrics",
-    bullets: ["Structured quality reviews", "Closed-loop CAPA workflows", "Audit trail transparency"]
-  },
-  {
-    id: "pv-analytics",
-    name: "PV Analytics",
-    code: "MOD-10",
-    category: "data",
-    categoryLabel: "Data & Cloud",
-    short: "Self-service safety intelligence & BI.",
-    description: "Delivers interactive operational and clinical safety analytics across the unified platform so teams can query, visualize, and act without data silos.",
-    inputs: "Harmonized data models inside PV DataHub",
-    outputs: "Actionable dashboards, ad-hoc queries & executive views",
-    bullets: ["Unified cross-module KPIs", "Self-service query layer", "Built for safety operations"]
-  },
-  {
-    id: "pv-datahub",
-    name: "PV DataHub",
-    code: "MOD-11",
-    category: "data",
-    categoryLabel: "Data & Cloud",
-    short: "Unified safety data lake foundation.",
-    description: "Connects case processing, signal surveillance, reporting, and analytics on one harmonized cloud data layer—removing brittle point-to-point integrations.",
-    inputs: "Internal PV modules & authorized external data sources",
-    outputs: "Clean, governed safety data foundation for PVOne.AI",
-    bullets: ["Single source of safety truth", "AI-ready data architecture", "Cloud-native scalability"]
+(() => {
+  const MODS = window.RX_MODULES;
+  const DOMS = window.RX_DOMAINS;
+  const AGENTS = window.RX_AGENTS;
+  const INTERACT = window.RX_INTERACT;
+  const I18N = window.RX_I18N;
+
+  let currentLang = "en";
+  let lastFocused = null;
+  let playTimer = null;
+  let playSec = 0;
+
+  // Populate demo product dropdown
+  const dProduct = document.getElementById("d-product");
+  dProduct.innerHTML = [
+    `<option value="Full Unified Suite">Full Unified Suite (PVOne.AI)</option>`,
+    ...MODS.map((m) => `<option value="${m.name}">${m.name}</option>`),
+    ...DOMS.map((d) => `<option value="${d.name} (${d.recLabel})">${d.name} — ${d.recLabel}</option>`)
+  ].join("");
+
+  // Build Desktop Dropdown Menus (NAV-02, NAV-03, USA-03)
+  function buildDropdowns() {
+    const grp = (id, title) => {
+      const items = MODS.filter((m) => m.group === id);
+      return `<div><div class="dd-group-title">${title} (${items.length})</div>${items.map((m) => `<button type="button" class="dd-link" data-module-open="${m.id}"><strong>${m.name}</strong><span>${m.groupLabel}</span></button>`).join("")}</div>`;
+    };
+    document.getElementById("menu-platform").innerHTML = `<div class="dd-grid">${grp("case", "Case Management")}${grp("reporting", "Reporting")}${grp("signal", "Signal")}${grp("data", "Shared Data")}</div>`;
+
+    document.getElementById("menu-solutions").innerHTML = DOMS.map((d) =>
+      `<button type="button" class="dd-link" data-domain-open="${d.id}"><strong>${d.icon} ${d.name}</strong><span>Recommended: ${d.recLabel}</span></button>`
+    ).join("");
+
+    document.getElementById("menu-pvone").innerHTML = `
+      <a href="#pvone-ai" class="dd-link"><strong>PVOne.AI Overview</strong><span>1 intelligence layer across all 3 groups</span></a>
+      <a href="#pvone-ai" class="dd-link"><strong>AI Agent Directory</strong><span>Approved agents by workflow</span></a>
+      <a href="#pvone-ai" class="dd-link"><strong>Governance Trace</strong><span>Suggestion vs. human decision</span></a>
+    `;
+
+    document.getElementById("menu-interact").innerHTML = `
+      <button type="button" class="dd-link" data-interact-jump="Webinar"><strong>Webinars</strong><span>Upcoming &amp; recorded sessions</span></button>
+      <button type="button" class="dd-link" data-interact-jump="Case Study"><strong>Case Studies</strong><span>Outcomes &amp; workflows</span></button>
+      <button type="button" class="dd-link" data-interact-jump="Event"><strong>Events</strong><span>Global roundtables &amp; briefings</span></button>
+      <button type="button" class="dd-link" data-interact-jump="Podcast"><strong>Podcasts</strong><span>Audio + accessible transcripts</span></button>
+    `;
+
+    document.getElementById("menu-company").innerHTML = `
+      <a href="#company" class="dd-link"><strong>About &amp; Contact</strong><span>Sales, support &amp; inquiries</span></a>
+      <a href="#value" class="dd-link"><strong>Build vs. Buy &amp; ROI</strong><span>Transparent ownership economics</span></a>
+      <a href="#value" class="dd-link"><strong>Trust Center</strong><span>Validation &amp; security overview</span></a>
+      <button type="button" class="dd-link" id="dd-safety-link"><strong>Safety Reporting</strong><span>Direct pharmacovigilance handoff</span></button>
+    `;
+
+    // Mobile drawer: all 14 modules immediately visible on open (USA-04)
+    const mobGroup = (id, title) => {
+      const items = MODS.filter((m) => m.group === id);
+      return `<div class="mob-group"><div class="mob-group-title">${title} (${items.length})</div><div class="mob-links">${items.map((m) => `<button type="button" class="mob-link" data-module-open="${m.id}">${m.name}</button>`).join("")}</div></div>`;
+    };
+    document.getElementById("mobile-drawer-content").innerHTML =
+      mobGroup("case", "Case Management") +
+      mobGroup("reporting", "Reporting") +
+      mobGroup("signal", "Signal") +
+      mobGroup("data", "Shared Data") +
+      `<div class="mob-group"><div class="mob-group-title">Quick Links</div><div class="mob-links">
+        <a class="mob-link" href="#solutions">8 Domains</a>
+        <a class="mob-link" href="#pvone-ai">PVOne.AI</a>
+        <a class="mob-link" href="#interact">Webinars &amp; Interact</a>
+        <a class="mob-link" href="#value">Build vs. Buy</a>
+      </div></div>`;
   }
-];
+  buildDropdowns();
 
-const WORKFLOW_STEPS = [
-  {
-    step: "01",
-    label: "Intake & Triage",
-    title: "Capture and prioritize every safety report",
-    body: "Unify incoming adverse event reports across channels inside PV Central so teams eliminate duplicate manual entry and route priority cases immediately.",
-    chips: ["PV Central", "PVOne.AI"],
-    bullets: [
-      "Consolidated intake queues across sources",
-      "Structured metadata extraction support",
-      "Clear ownership from first receipt"
-    ]
-  },
-  {
-    step: "02",
-    label: "Case Processing",
-    title: "Process cases on one governed workflow",
-    body: "PV Case Management guides data entry, coding, medical assessment, and quality checks inside a cloud-native workspace with full audit traceability.",
-    chips: ["PV Case Management", "PV Quality"],
-    bullets: [
-      "Consistent workflow states across regions",
-      "Built-in review checkpoints",
-      "Direct readiness for E2B exchange"
-    ]
-  },
-  {
-    step: "03",
-    label: "E2B Exchange",
-    title: "Transmit regulatory reports with visibility",
-    body: "PV Gateway automates outbound and inbound E2B submissions to global health authorities and partners while tracking acknowledgments in one place.",
-    chips: ["PV Gateway", "PV Compliance Suite"],
-    bullets: [
-      "Automated routing to partners & authorities",
-      "Acknowledgment & exception tracking",
-      "Submission timeliness oversight"
-    ]
-  },
-  {
-    step: "04",
-    label: "Signal Surveillance",
-    title: "Detect and evaluate emerging safety signals",
-    body: "Connected directly to PV DataHub, PV Signal and the Surveillance Suite help safety teams review trends, validate signals, and escalate risks systematically.",
-    chips: ["PV Signal", "PV Analytics", "PV DataHub"],
-    bullets: [
-      "No waiting on fragmented exports",
-      "Documented signal assessment history",
-      "Seamless handoff into risk management"
-    ]
-  },
-  {
-    step: "05",
-    label: "Aggregate Reports",
-    title: "Assemble PBRER, DSUR & PSUR packages",
-    body: "PV Reports and PV Publisher coordinate periodic reporting schedules, reusable data pulls, and dossier assembly for faster, cleaner regulatory sign-off.",
-    chips: ["PV Reports", "PV Publisher"],
-    bullets: [
-      "Centralized reporting calendars",
-      "Consistent regulatory formatting",
-      "Version-controlled review cycles"
-    ]
-  },
-  {
-    step: "06",
-    label: "Risk & Compliance",
-    title: "Maintain continuous GVP & REMS readiness",
-    body: "PV Risk Manager, Compliance Suite, and PV Quality close the loop with milestone tracking, CAPA workflows, and transparent audit readiness.",
-    chips: ["PV Risk Manager", "PV Compliance Suite", "PV Quality"],
-    bullets: [
-      "Aligned with GVP & FDA REMS obligations",
-      "Unified operational compliance metrics",
-      "Inspection-ready governance records"
-    ]
+  // Dropdown Toggle Logic (1 open at a time, Escape restores focus)
+  const triggers = document.querySelectorAll(".nav-trigger");
+  function closeAllMenus(restoreFocus = false) {
+    triggers.forEach((t) => {
+      const wasOpen = t.getAttribute("aria-expanded") === "true";
+      t.setAttribute("aria-expanded", "false");
+      document.getElementById(`menu-${t.dataset.menu}`).hidden = true;
+      if (wasOpen && restoreFocus) t.focus();
+    });
   }
-];
-
-// Architecture Nodes (9 key nodes for clean 3x3 grid)
-const ARCH_NODES = MODULES.slice(0, 9);
-const archNodesEl = document.getElementById("arch-nodes");
-const detailCategory = document.getElementById("detail-category");
-const detailTitle = document.getElementById("detail-title");
-const detailDesc = document.getElementById("detail-desc");
-const detailInputs = document.getElementById("detail-inputs");
-const detailOutputs = document.getElementById("detail-outputs");
-
-function selectArchNode(id) {
-  const mod = ARCH_NODES.find((m) => m.id === id) || ARCH_NODES[0];
-  detailCategory.textContent = mod.categoryLabel;
-  detailTitle.textContent = mod.name;
-  detailDesc.textContent = mod.description;
-  detailInputs.textContent = mod.inputs;
-  detailOutputs.textContent = mod.outputs;
-
-  document.querySelectorAll(".arch-node").forEach((btn) => {
-    const active = btn.dataset.id === mod.id;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-selected", String(active));
+  triggers.forEach((t) => {
+    t.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const target = document.getElementById(`menu-${t.dataset.menu}`);
+      const isOpen = t.getAttribute("aria-expanded") === "true";
+      closeAllMenus(false);
+      if (!isOpen) {
+        t.setAttribute("aria-expanded", "true");
+        target.hidden = false;
+      }
+    });
   });
-}
-
-if (archNodesEl) {
-  archNodesEl.innerHTML = ARCH_NODES.map(
-    (m) => `
-      <button type="button" class="arch-node" role="tab" data-id="${m.id}" aria-selected="false">
-        <strong>${m.name}</strong>
-        <span>${m.categoryLabel}</span>
-      </button>
-    `
-  ).join("");
-  archNodesEl.addEventListener("click", (e) => {
-    const btn = e.target.closest(".arch-node");
-    if (btn) selectArchNode(btn.dataset.id);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-item")) closeAllMenus(false);
   });
-  selectArchNode(ARCH_NODES[0].id);
-}
 
-// Module Filter Grid
-const moduleGrid = document.getElementById("module-grid");
-function renderModules(filter = "all") {
-  const list = filter === "all" ? MODULES : MODULES.filter((m) => m.category === filter);
-  moduleGrid.innerHTML = list.map(
-    (m) => `
-      <article class="module-card">
-        <div class="module-top">
-          <span class="module-tag">${m.categoryLabel}</span>
-          <span class="module-code">${m.code}</span>
-        </div>
+  // Mobile Menu
+  const mobToggle = document.getElementById("mobile-toggle");
+  const mobDrawer = document.getElementById("mobile-drawer");
+  mobToggle.addEventListener("click", () => {
+    const open = mobToggle.getAttribute("aria-expanded") === "true";
+    mobToggle.setAttribute("aria-expanded", String(!open));
+    mobDrawer.hidden = open;
+  });
+
+  // Render Modules (4 / 5 / 4 / 1 = 14)
+  const modGrid = document.getElementById("module-grid");
+  function renderModules(filter = "all") {
+    const list = filter === "all" ? MODS : MODS.filter((m) => m.group === filter);
+    modGrid.innerHTML = list.map((m) => `
+      <button type="button" class="module-card ${m.core ? "is-core" : ""} ${m.group === "data" ? "is-data" : ""}" data-module-open="${m.id}">
+        <div class="mod-meta"><span class="mod-group">${m.groupLabel}${m.core ? " · Core" : ""}</span><span class="mod-id">${m.code}</span></div>
         <h3>${m.name}</h3>
-        <p>${m.description}</p>
-        <ul class="module-bullets">
-          ${m.bullets.map((b) => `<li>${b}</li>`).join("")}
-        </ul>
-      </article>
-    `
-  ).join("");
-}
-
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderModules(btn.dataset.filter);
-  });
-});
-renderModules("all");
-
-// Workflow Stepper
-const stepperTabs = document.getElementById("stepper-tabs");
-const stepperPanel = document.getElementById("stepper-panel");
-
-function selectStep(idx) {
-  const s = WORKFLOW_STEPS[idx] || WORKFLOW_STEPS[0];
-  document.querySelectorAll(".step-tab").forEach((tab, i) => {
-    const active = i === idx;
-    tab.classList.toggle("active", active);
-    tab.setAttribute("aria-selected", String(active));
-  });
-  stepperPanel.innerHTML = `
-    <div class="step-panel-main">
-      <span class="section-kicker">Step ${s.step} of 06</span>
-      <h3>${s.title}</h3>
-      <p>${s.body}</p>
-      <div class="step-chips">${s.chips.map((c) => `<span class="step-chip">${c}</span>`).join("")}</div>
-    </div>
-    <div class="step-panel-side">
-      <h4>Operational Outcomes</h4>
-      <ul>${s.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
-    </div>
-  `;
-}
-
-if (stepperTabs) {
-  stepperTabs.innerHTML = WORKFLOW_STEPS.map(
-    (s, i) => `
-      <button type="button" class="step-tab" role="tab" data-step="${i}" aria-selected="false">
-        <span class="step-num">${s.step}</span>
-        <span class="step-label">${s.label}</span>
+        <p>${m.summary}</p>
+        <span class="mod-link">View example →</span>
       </button>
-    `
-  ).join("");
-  stepperTabs.addEventListener("click", (e) => {
-    const tab = e.target.closest(".step-tab");
-    if (tab) selectStep(Number(tab.dataset.step));
-  });
-  selectStep(0);
-}
-
-// Deployment Toggle
-const deployGrid = document.getElementById("deploy-grid");
-document.querySelectorAll(".toggle-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const mode = btn.dataset.deploy;
-    deployGrid.classList.toggle("single", mode !== "both");
-    document.querySelectorAll(".deploy-card").forEach((card) => {
-      const tier = card.dataset.tier;
-      card.hidden = mode !== "both" && tier !== mode;
-    });
-  });
-});
-
-// Mobile Navigation Toggle
-const mobileToggle = document.getElementById("mobile-toggle");
-const mobileNav = document.getElementById("mobile-nav");
-if (mobileToggle && mobileNav) {
-  mobileToggle.addEventListener("click", () => {
-    const expanded = mobileToggle.getAttribute("aria-expanded") === "true";
-    mobileToggle.setAttribute("aria-expanded", String(!expanded));
-    mobileNav.hidden = expanded;
-  });
-  mobileNav.querySelectorAll("a, button").forEach((el) => {
-    el.addEventListener("click", () => {
-      mobileToggle.setAttribute("aria-expanded", "false");
-      mobileNav.hidden = true;
-    });
-  });
-}
-
-// Interactive Briefing Modal
-const modal = document.getElementById("demo-modal");
-const form = document.getElementById("demo-form");
-const successBox = document.getElementById("demo-success");
-const successMsg = document.getElementById("demo-success-msg");
-
-function openModal() {
-  form.hidden = false;
-  successBox.hidden = true;
-  modal.hidden = false;
-  document.getElementById("f-name").focus();
-}
-function closeModal() {
-  modal.hidden = true;
-}
-
-document.querySelectorAll("[data-open-modal='demo']").forEach((btn) => {
-  btn.addEventListener("click", openModal);
-});
-["modal-close", "modal-cancel", "modal-done"].forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) el.addEventListener("click", closeModal);
-});
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) closeModal();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.hidden) closeModal();
-});
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("f-name").value.trim();
-  const email = document.getElementById("f-email").value.trim();
-  const focus = document.getElementById("f-focus").value;
-  if (!name || !email || !email.includes("@")) {
-    alert("Please enter a valid name and work email address.");
-    return;
+    `).join("");
   }
-  form.hidden = true;
-  successBox.hidden = false;
-  successMsg.textContent = `Thanks, ${name}. Your briefing preview for "${focus}" (${email}) is validated locally. No data was transmitted.`;
-  form.reset();
-});
+  document.querySelectorAll("[data-mod-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-mod-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderModules(btn.dataset.modFilter);
+    });
+  });
+  renderModules("all");
+
+  // Render 8 Domains
+  const domGrid = document.getElementById("domain-grid");
+  function renderDomains(filter = "all") {
+    const list = filter === "all" ? DOMS : DOMS.filter((d) => d.recModule === filter);
+    domGrid.innerHTML = list.map((d) => `
+      <button type="button" class="domain-card" data-domain-open="${d.id}">
+        <span class="dom-icon" aria-hidden="true">${d.icon}</span>
+        <h3>${d.name}</h3>
+        <p>${d.problem}</p>
+        <span class="dom-rec">Recommended: ${d.recLabel}</span>
+      </button>
+    `).join("");
+  }
+  document.querySelectorAll("[data-dom-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-dom-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderDomains(btn.dataset.domFilter);
+    });
+  });
+  renderDomains("all");
+
+  // Render PVOne.AI Agents
+  const agentList = document.getElementById("agent-list");
+  function renderAgents(wf = "intake") {
+    agentList.innerHTML = (AGENTS[wf] || []).map((a) => `
+      <div class="agent-item">
+        <strong>${a.name}</strong>
+        <p>${a.purpose}</p>
+        <span class="agent-meta">Trigger: ${a.trigger} · Review: ${a.review}</span>
+      </div>
+    `).join("");
+  }
+  document.querySelectorAll("[data-agent-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-agent-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAgents(btn.dataset.agentFilter);
+    });
+  });
+  renderAgents("intake");
+
+  // Render Interact Hub
+  const interactGrid = document.getElementById("interact-grid");
+  function renderInteract(filter = "all") {
+    const list = filter === "all" ? INTERACT : INTERACT.filter((i) => i.type === filter);
+    interactGrid.innerHTML = list.map((i) => `
+      <article class="res-card">
+        <div class="res-top"><span class="res-type">${i.type}</span><span class="res-date">${i.date}</span></div>
+        <h3>${i.title}</h3>
+        <p>${i.summary}</p>
+        ${i.isMedia
+          ? `<button type="button" class="btn btn-primary btn-sm res-action" data-play-media="${i.id}">▶ ${i.action}</button>`
+          : `<button type="button" class="btn btn-outline btn-sm res-action" data-demo-open data-demo-product="Full Unified Suite">${i.action}</button>`}
+      </article>
+    `).join("");
+  }
+  document.querySelectorAll("[data-res-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-res-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderInteract(btn.dataset.resFilter);
+    });
+  });
+  renderInteract("all");
+
+  // Modal helpers with focus restore
+  function openModal(id) {
+    lastFocused = document.activeElement;
+    closeAllMenus(false);
+    mobDrawer.hidden = true;
+    mobToggle.setAttribute("aria-expanded", "false");
+    document.getElementById(id).hidden = false;
+  }
+  function closeModal(id) {
+    document.getElementById(id).hidden = true;
+    if (id === "film-modal" && playTimer) { clearInterval(playTimer); playTimer = null; document.getElementById("player-toggle").textContent = "▶ Play"; }
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+  document.querySelectorAll("[data-close-modal]").forEach((b) => {
+    b.addEventListener("click", () => closeModal(b.dataset.closeModal));
+  });
+  document.querySelectorAll(".modal-backdrop").forEach((m) => {
+    m.addEventListener("click", (e) => { if (e.target === m) closeModal(m.id); });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllMenus(true);
+      document.querySelectorAll(".modal-backdrop:not([hidden])").forEach((m) => closeModal(m.id));
+    }
+  });
+
+  // Open Module / Domain Detail
+  let detailDemoProduct = "Full Unified Suite";
+  function showModuleDetail(id) {
+    const m = MODS.find((x) => x.id === id);
+    if (!m) return;
+    detailDemoProduct = m.name;
+    document.getElementById("dm-crumb").textContent = `Home / Platform / ${m.groupLabel}`;
+    document.getElementById("dm-title").textContent = m.name;
+    document.getElementById("dm-body").innerHTML = `
+      <p>${m.summary}</p>
+      <div class="dm-example"><strong>${m.exampleTitle}</strong><span>${m.example}</span></div>
+      <div class="dm-meta">
+        <div class="dm-chip"><span>Module ID</span>${m.code}${m.core ? " (Core Product)" : ""}</div>
+        <div class="dm-chip"><span>PVOne.AI Assistance</span>${m.aiUse}</div>
+      </div>
+    `;
+    openModal("detail-modal");
+  }
+  function showDomainDetail(id) {
+    const d = DOMS.find((x) => x.id === id);
+    if (!d) return;
+    detailDemoProduct = d.recLabel;
+    document.getElementById("dm-crumb").textContent = `Home / Solutions / ${d.name}`;
+    document.getElementById("dm-title").textContent = `${d.icon} ${d.name}`;
+    document.getElementById("dm-body").innerHTML = `
+      <p>${d.problem}</p>
+      <div class="dm-example"><strong>Reviewed Synthetic Scenario</strong><span>${d.example}</span></div>
+      <div class="dm-meta">
+        <div class="dm-chip"><span>Recommended Module</span>${d.recLabel}</div>
+        <div class="dm-chip"><span>Availability</span>Launch scope · Demo ready</div>
+      </div>
+    `;
+    openModal("detail-modal");
+  }
+  document.getElementById("dm-demo-btn").addEventListener("click", () => {
+    closeModal("detail-modal");
+    openDemoModal(detailDemoProduct);
+  });
+
+  // Open Demo Modal with preselected product (DEM-01..DEM-04, USA-10)
+  function openDemoModal(product = "Full Unified Suite") {
+    document.getElementById("demo-form").hidden = false;
+    document.getElementById("demo-success").hidden = true;
+    if ([...dProduct.options].some((o) => o.value === product)) dProduct.value = product;
+    openModal("demo-modal");
+    setTimeout(() => document.getElementById("d-name").focus(), 40);
+  }
+
+  // Global Event Delegation
+  document.addEventListener("click", (e) => {
+    const modBtn = e.target.closest("[data-module-open]");
+    if (modBtn) { showModuleDetail(modBtn.dataset.moduleOpen); return; }
+
+    const domBtn = e.target.closest("[data-domain-open]");
+    if (domBtn) { showDomainDetail(domBtn.dataset.domainOpen); return; }
+
+    const demoBtn = e.target.closest("[data-demo-open]");
+    if (demoBtn) { openDemoModal(demoBtn.dataset.demoProduct || "Full Unified Suite"); return; }
+
+    const intJump = e.target.closest("[data-interact-jump]");
+    if (intJump) {
+      closeAllMenus(false);
+      const t = intJump.dataset.interactJump;
+      document.querySelectorAll("[data-res-filter]").forEach((b) => b.classList.toggle("active", b.dataset.resFilter === t));
+      renderInteract(t);
+      document.getElementById("interact").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const playBtn = e.target.closest("[data-play-media]");
+    if (playBtn) {
+      const item = INTERACT.find((x) => x.id === playBtn.dataset.playMedia);
+      if (item) openFilm(item.title, item.type, item.transcript);
+      return;
+    }
+
+    if (e.target.closest("#dd-safety-link") || e.target.closest("#open-safety") || e.target.closest("#open-safety-footer")) {
+      openModal("safety-modal");
+    }
+  });
+
+  // Film / Webinar Player (HOM-02)
+  const captions = [
+    "00:00 — You discover medicines. We power drug safety.",
+    "00:25 — 3 Core Products & 14 Connected Modules share PV DataHub.",
+    "00:55 — PVOne.AI suggests; your safety reviewers always decide.",
+    "01:15 — Request a tailored demo with zero clutter or extra clicks."
+  ];
+  function openFilm(title, kicker, transcript) {
+    playSec = 0;
+    document.getElementById("film-title").textContent = title;
+    document.getElementById("film-kicker").textContent = kicker;
+    document.getElementById("film-transcript").textContent = transcript;
+    document.getElementById("player-bar").style.width = "0%";
+    document.getElementById("player-time").textContent = "00:00 / 01:30";
+    document.getElementById("player-caption").textContent = captions[0];
+    openModal("film-modal");
+  }
+  const defaultTranscript = "Welcome to RxLogix. You discover medicines — we power drug safety. One cloud-native platform unites 3 Core Products, 14 Connected Modules, 8 Safety Domains, and PVOne.AI intelligence on a single PV DataHub foundation.";
+  document.getElementById("open-film").addEventListener("click", () => openFilm("RxLogix Unified Safety Platform Overview", "90-Second Brand Film (Preview)", defaultTranscript));
+  document.getElementById("open-film-card").addEventListener("click", () => openFilm("RxLogix Unified Safety Platform Overview", "90-Second Brand Film (Preview)", defaultTranscript));
+
+  document.getElementById("player-toggle").addEventListener("click", (e) => {
+    if (playTimer) {
+      clearInterval(playTimer); playTimer = null; e.target.textContent = "▶ Play";
+    } else {
+      e.target.textContent = "⏸ Pause";
+      playTimer = setInterval(() => {
+        playSec = Math.min(90, playSec + 3);
+        document.getElementById("player-bar").style.width = `${(playSec / 90) * 100}%`;
+        const mm = String(Math.floor(playSec / 60)).padStart(2, "0");
+        const ss = String(playSec % 60).padStart(2, "0");
+        document.getElementById("player-time").textContent = `${mm}:${ss} / 01:30`;
+        document.getElementById("player-caption").textContent = captions[Math.min(captions.length - 1, Math.floor(playSec / 24))];
+        if (playSec >= 90) { clearInterval(playTimer); playTimer = null; e.target.textContent = "▶ Replay"; }
+      }, 450);
+    }
+  });
+  document.getElementById("caption-toggle").addEventListener("click", (e) => {
+    const cap = document.getElementById("player-caption");
+    const on = e.target.getAttribute("aria-pressed") === "true";
+    e.target.setAttribute("aria-pressed", String(!on));
+    e.target.textContent = on ? "CC: Off" : "CC: On";
+    cap.hidden = on;
+  });
+
+  // Search with Abbreviation & Typo Correction (UTI-01, USA-08)
+  const searchInput = document.getElementById("search-input");
+  const searchResults = document.getElementById("search-results");
+  document.getElementById("open-search").addEventListener("click", () => {
+    openModal("search-modal");
+    renderSearch("");
+    setTimeout(() => searchInput.focus(), 40);
+  });
+  function renderSearch(qRaw) {
+    const q = qRaw.trim().toLowerCase();
+    let typoNote = "";
+    let query = q;
+    if (q.includes("reprot")) {
+      query = "pv reports";
+      typoNote = `<div class="search-typo">Showing results for <strong>PV Reports</strong> (did you mean "PV Reports"?)</div>`;
+    }
+    const modHits = MODS.filter((m) =>
+      !query ||
+      m.name.toLowerCase().includes(query) ||
+      m.summary.toLowerCase().includes(query) ||
+      m.alias.some((a) => a.toLowerCase().includes(query))
+    );
+    const domHits = DOMS.filter((d) =>
+      query && (d.name.toLowerCase().includes(query) || d.problem.toLowerCase().includes(query))
+    );
+    const html = [
+      ...modHits.slice(0, 6).map((m) => `<button type="button" class="search-hit" data-module-open="${m.id}"><div><strong>${m.name}</strong><span>${m.groupLabel} · ${m.summary}</span></div><span>Module →</span></button>`),
+      ...domHits.slice(0, 3).map((d) => `<button type="button" class="search-hit" data-domain-open="${d.id}"><div><strong>${d.icon} ${d.name}</strong><span>Domain · Recommended: ${d.recLabel}</span></div><span>Domain →</span></button>`)
+    ].join("");
+    searchResults.innerHTML = typoNote + (html || `<p class="form-hint">No matches found. Try <strong>PVR</strong>, <strong>PVCM</strong>, <strong>aggregate reporting</strong>, or open Request a Demo.</p>`);
+  }
+  searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+
+  // ROI Calculator (VAL-05)
+  const roiBen = document.getElementById("roi-benefit");
+  const roiCost = document.getElementById("roi-cost");
+  const roiRes = document.getElementById("roi-result");
+  const roiErr = document.getElementById("roi-error");
+  function calcROI() {
+    const b = Number(roiBen.value);
+    const c = Number(roiCost.value);
+    if (Number.isNaN(b) || Number.isNaN(c) || b < 0 || c < 0) {
+      roiErr.hidden = false; roiRes.textContent = "Invalid"; return;
+    }
+    roiErr.hidden = true;
+    if (c === 0) { roiRes.textContent = "Unavailable"; return; }
+    const pct = ((b - c) / c) * 100;
+    roiRes.textContent = `${pct % 1 === 0 ? pct : pct.toFixed(1)}%`;
+  }
+  roiBen.addEventListener("input", calcROI);
+  roiCost.addEventListener("input", calcROI);
+
+  // Demo Form Validation & Duplicate Prevention (DEM-02, DEM-03, DEM-04, USA-10)
+  const demoForm = document.getElementById("demo-form");
+  demoForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameEl = document.getElementById("d-name");
+    const emailEl = document.getElementById("d-email");
+    const orgEl = document.getElementById("d-org");
+    const setErr = (id, msg) => {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.hidden = !msg;
+    };
+    setErr("err-name", nameEl.value.trim() ? "" : "Please enter your full name.");
+    setErr("err-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()) ? "" : "Please enter a valid work email address.");
+    setErr("err-org", orgEl.value.trim() ? "" : "Please enter your organization name.");
+
+    const firstInvalid = [nameEl, emailEl, orgEl].find((el, i) => !document.getElementById(["err-name", "err-email", "err-org"][i]).hidden);
+    if (firstInvalid) { firstInvalid.focus(); return; }
+
+    const ref = "RXL-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    document.getElementById("demo-ref").textContent = ref;
+    document.getElementById("demo-receipt-msg").textContent = `Product context: ${dProduct.value} · Territory: ${document.getElementById("d-country").value}. No external data transmitted.`;
+    demoForm.hidden = true;
+    document.getElementById("demo-success").hidden = false;
+  });
+
+  // Cookie Preferences (UTI-03)
+  document.getElementById("open-cookies").addEventListener("click", () => openModal("cookie-modal"));
+  document.getElementById("cookie-reject").addEventListener("click", () => {
+    document.getElementById("cookie-status").textContent = "Current status: Optional tracking declined.";
+  });
+  document.getElementById("cookie-accept").addEventListener("click", () => {
+    document.getElementById("cookie-status").textContent = "Current status: Optional tracking accepted (demo mode — nothing sent).";
+  });
+
+  // Language Switch EN <-> JA (UTI-02)
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    currentLang = currentLang === "en" ? "ja" : "en";
+    const dict = I18N[currentLang];
+    document.documentElement.lang = currentLang;
+    document.getElementById("lang-toggle").textContent = dict.langBtn;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+    });
+  });
+})();

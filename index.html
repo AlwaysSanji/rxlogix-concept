@@ -3,459 +3,641 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RxLogix — Unified Safety Platform | Interactive Concept</title>
-  <meta name="description" content="Cloud-native, AI-powered unified pharmacovigilance and drug safety platform concept showcasing PVOne.AI, PV Case Management, PV Signal, PV Gateway, PV Reports, and Safety-in-a-Box." />
+  <title>RxLogix — You discover medicines. We power drug safety.</title>
+  <meta name="description" content="Unified cloud-native pharmacovigilance platform: 3 Core Products, 14 Connected Modules, 8 Domains, and 1 Intelligence Layer (PVOne.AI)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Concept Notice Banner -->
-  <div class="notice-bar" role="note">
-    <div class="container notice-inner">
-      <span class="notice-dot" aria-hidden="true"></span>
-      <span>Interactive Frontend Concept based on publicly available RxLogix platform architecture (<code>rxlogix.com</code>). Ready for final 113-row spec alignment.</span>
-    </div>
-  </div>
-
-  <!-- Sticky Navigation -->
+  <!-- Sticky Site Header (NAV-01, NAV-02, NAV-03, USA-03, USA-04) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="RxLogix Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <rect width="32" height="32" rx="8" fill="#0B1F3A"/>
-            <path d="M9 11.5h6.5a3.5 3.5 0 0 1 0 7H9v-7Z" stroke="#38BDF8" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M13 18.5 18 23.5M18 11.5l5 12M23 11.5l-5 12" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="8" fill="#E85D04"/>
+            <path d="M9.5 11.5h7.2a4.1 4.1 0 0 1 0 8.2H9.5v-8.2Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M14.2 19.7 19.4 25M20 11.5l6.5 13.5M26.5 11.5 20 25" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span class="brand-text">RxLogix<span class="brand-sub">Safety Platform</span></span>
+        <span class="brand-word">Rx<span>Logix</span></span>
       </a>
 
+      <!-- Exact 5 Menus in order -->
       <nav class="nav-desktop" aria-label="Primary navigation">
-        <a href="#architecture">Architecture</a>
-        <a href="#modules">Modules</a>
-        <a href="#workflow">PV Lifecycle</a>
-        <a href="#deployment">Deployment</a>
-        <a href="#compliance">Compliance</a>
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" data-menu="platform" data-i18n="nav_platform">Platform</button>
+          <div class="dropdown dropdown-wide" id="menu-platform" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" data-menu="solutions" data-i18n="nav_solutions">Solutions</button>
+          <div class="dropdown" id="menu-solutions" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" data-menu="pvone" data-i18n="nav_pvone">PVOne.AI</button>
+          <div class="dropdown" id="menu-pvone" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" data-menu="interact" data-i18n="nav_interact">Interact</button>
+          <div class="dropdown" id="menu-interact" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" data-menu="company" data-i18n="nav_company">Company</button>
+          <div class="dropdown" id="menu-company" hidden></div>
+        </div>
       </nav>
 
+      <!-- Separate Search, Language, Request a Demo -->
       <div class="header-actions">
-        <button type="button" class="btn btn-ghost btn-sm" data-open-modal="demo">View Demo Flow</button>
-        <button type="button" class="btn btn-primary btn-sm" data-open-modal="demo">Request Briefing</button>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <button type="button" class="icon-btn" id="open-search" aria-label="Search site" title="Search (e.g., PVR, PVCM)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language to Japanese">日本語</button>
+        <button type="button" class="btn btn-primary btn-sm" data-demo-open data-i18n="cta_demo">Request a Demo</button>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <a href="#architecture">Architecture</a>
-      <a href="#modules">Modules</a>
-      <a href="#workflow">PV Lifecycle</a>
-      <a href="#deployment">Deployment</a>
-      <a href="#compliance">Compliance</a>
-      <button type="button" class="btn btn-primary btn-block" data-open-modal="demo">Request Briefing</button>
+    <!-- Mobile Menu (USA-04: all 14 module links directly visible on open, no extra expansion) -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner" id="mobile-drawer-content"></div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- HERO (HOM-01, HOM-02, NAV-06, NAV-07) -->
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-badge">PVOne.AI</span>
-            <span>Unified Pharmacovigilance Architecture</span>
-          </div>
-          <h1>One cloud-native platform for end-to-end drug safety.</h1>
-          <p class="hero-lead">
-            Unify case management, E2B regulatory gateway submissions, signal surveillance, aggregate reporting, risk management, and safety data lakes into a single intelligent workspace.
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">Unified Drug Safety &amp; Pharmacovigilance Platform</span>
+          </span>
+          <h1 data-i18n="hero_h1">You discover medicines. We power drug safety.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            One cloud-native platform connecting case management, aggregate reporting, signal surveillance, and PVOne.AI intelligence — so safety teams move faster with fewer clicks.
           </p>
           <div class="hero-cta">
-            <a href="#modules" class="btn btn-primary btn-lg">Explore Platform Modules</a>
-            <button type="button" class="btn btn-outline btn-lg" data-open-modal="demo">Schedule Walkthrough</button>
+            <a href="#platform" class="btn btn-primary btn-lg" data-i18n="cta_explore">Explore the Platform</a>
+            <button type="button" class="btn btn-outline btn-lg" id="open-film">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span data-i18n="cta_film">Watch Film</span>
+            </button>
           </div>
-
-          <dl class="hero-highlights">
-            <div>
-              <dt>11 Core Modules</dt>
-              <dd>Integrated on one data model</dd>
-            </div>
-            <div>
-              <dt>PVOne.AI Layer</dt>
-              <dd>Embedded safety automation</dd>
-            </div>
-            <div>
-              <dt>SIAB &amp; Enterprise</dt>
-              <dd>Scalable deployment options</dd>
-            </div>
-          </dl>
+          <p class="hero-note">
+            <span data-i18n="hero_note">Concept showcase built with synthetic data · aligned to the 113-row RxLogix specification.</span>
+          </p>
         </div>
 
-        <!-- Hero Interactive Console Preview -->
-        <div class="hero-visual" aria-label="Interactive Unified Safety Platform Preview">
-          <div class="console-card">
-            <div class="console-topbar">
-              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="console-title">PVOne.AI — Unified Command Preview</span>
-              <span class="status-pill"><span class="status-dot"></span>Concept UI</span>
+        <!-- Visual Hero Card (Zero Clutter, 10-Second Value Comprehension) -->
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <div class="stage-top">
+              <span class="stage-label">PVOne.AI Workspace</span>
+              <span class="stage-pill">Synthetic Preview</span>
             </div>
 
-            <div class="console-body">
-              <div class="console-kpi-row">
-                <div class="mini-card">
-                  <span class="mini-label">Intake &amp; Triage</span>
-                  <strong class="mini-val">PV Central</strong>
-                  <span class="mini-sub">Unified case intake hub</span>
-                </div>
-                <div class="mini-card">
-                  <span class="mini-label">Regulatory Exchange</span>
-                  <strong class="mini-val">PV Gateway</strong>
-                  <span class="mini-sub">E2B submissions &amp; acks</span>
-                </div>
+            <div class="stage-flow">
+              <div class="stage-node">
+                <span class="node-task">1 · Manage cases</span>
+                <strong>PV Case Management</strong>
+                <span class="node-meta">Triage · Gateway · Portal</span>
               </div>
-
-              <div class="signal-panel">
-                <div class="signal-head">
-                  <span>Lifecycle Data Flow</span>
-                  <span class="mono-tag">PV DataHub</span>
-                </div>
-                <div class="flow-bars" aria-hidden="true">
-                  <div class="flow-row">
-                    <span>Case Processing</span>
-                    <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
-                    <span class="mono-pct">AI Assist</span>
-                  </div>
-                  <div class="flow-row">
-                    <span>Signal Surveillance</span>
-                    <div class="bar-track"><div class="bar-fill bar-teal" style="width: 84%"></div></div>
-                    <span class="mono-pct">Review</span>
-                  </div>
-                  <div class="flow-row">
-                    <span>Aggregate Reports</span>
-                    <div class="bar-track"><div class="bar-fill bar-emerald" style="width: 78%"></div></div>
-                    <span class="mono-pct">PBRER/DSUR</span>
-                  </div>
-                  <div class="flow-row">
-                    <span>Compliance &amp; Audit</span>
-                    <div class="bar-track"><div class="bar-fill bar-navy" style="width: 96%"></div></div>
-                    <span class="mono-pct">GVP / REMS</span>
-                  </div>
-                </div>
+              <div class="stage-arrow" aria-hidden="true">→</div>
+              <div class="stage-node">
+                <span class="node-task">2 · Prepare reports</span>
+                <strong>PV Reports</strong>
+                <span class="node-meta">Central · Quality · Publisher</span>
               </div>
-
-              <div class="console-footer">
-                <span class="chip">E2B Ready</span>
-                <span class="chip">PSUR / PBRER</span>
-                <span class="chip">Unified Data Lake</span>
+              <div class="stage-arrow" aria-hidden="true">→</div>
+              <div class="stage-node">
+                <span class="node-task">3 · Detect signals</span>
+                <strong>PV Signal</strong>
+                <span class="node-meta">Risk · Analytics · Clinical</span>
               </div>
             </div>
+
+            <div class="stage-hub">
+              <div class="hub-badge">Shared Foundation</div>
+              <div class="hub-row">
+                <strong>PV DataHub</strong>
+                <span class="hub-sep">·</span>
+                <strong class="hub-ai">PVOne.AI</strong>
+              </div>
+            </div>
+
+            <button type="button" class="stage-play" id="open-film-card" aria-label="Watch the 90-second platform overview film">
+              <span class="play-circle" aria-hidden="true">▶</span>
+              <span>Play 90-second platform overview</span>
+              <span class="play-meta">Captions &amp; transcript</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Trust / Value Strip -->
-    <section class="value-strip" aria-label="Platform capabilities summary">
-      <div class="container strip-grid">
-        <div class="strip-item">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/></svg>
-          <div>
-            <strong>Built for Pharmacovigilance</strong>
-            <span>Purpose-designed safety workflows</span>
-          </div>
-        </div>
-        <div class="strip-item">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
-          <div>
-            <strong>Powered by PVOne.AI</strong>
-            <span>AI woven across intake, triage &amp; signal</span>
-          </div>
-        </div>
-        <div class="strip-item">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>
-          <div>
-            <strong>Single Data Foundation</strong>
-            <span>Eliminate fragmented safety silos</span>
-          </div>
-        </div>
-        <div class="strip-item">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-          <div>
-            <strong>Audit-Ready Governance</strong>
-            <span>Aligned with GVP &amp; FDA REMS</span>
-          </div>
+    <!-- 3 × 14 × 8 × 1 PLATFORM EQUATION (HOM-03, USA-02) -->
+    <section class="equation-bar" aria-label="RxLogix Platform Equation">
+      <div class="container">
+        <div class="equation-grid">
+          <a href="#core-products" class="eq-card">
+            <span class="eq-num">3</span>
+            <span class="eq-label" data-i18n="eq_3">Core Products</span>
+            <span class="eq-sub">Case · Reports · Signal →</span>
+          </a>
+          <span class="eq-times" aria-hidden="true">×</span>
+          <a href="#platform" class="eq-card" data-jump-filter="all">
+            <span class="eq-num">14</span>
+            <span class="eq-label" data-i18n="eq_14">Connected Modules</span>
+            <span class="eq-sub">Full suite + PV DataHub →</span>
+          </a>
+          <span class="eq-times" aria-hidden="true">×</span>
+          <a href="#solutions" class="eq-card">
+            <span class="eq-num">8</span>
+            <span class="eq-label" data-i18n="eq_8">Domains</span>
+            <span class="eq-sub">Human to Medical Inquiries →</span>
+          </a>
+          <span class="eq-times" aria-hidden="true">×</span>
+          <a href="#pvone-ai" class="eq-card eq-card-accent">
+            <span class="eq-num">1</span>
+            <span class="eq-label" data-i18n="eq_1">Intelligence Layer</span>
+            <span class="eq-sub">PVOne.AI human-in-the-loop →</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Architecture Hub -->
-    <section class="section" id="architecture">
+    <!-- 3 CORE PRODUCTS — TASK FIRST (HOM-04, USA-01) -->
+    <section class="section" id="core-products">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">Unified Architecture</span>
-          <h2>One AI core connecting every safety domain</h2>
-          <p>Select any module node to inspect how data flows seamlessly through the <strong>PVOne.AI</strong> and <strong>PV DataHub</strong> backbone.</p>
+          <span class="section-kicker">3 Core Products</span>
+          <h2>Start with the task your safety team needs today</h2>
+          <p>Jump straight into case processing, aggregate reporting, or signal detection — no guesswork required.</p>
         </div>
 
-        <div class="arch-layout">
-          <div class="arch-map" role="tablist" aria-label="RxLogix Architecture Nodes">
-            <div class="arch-core" aria-hidden="true">
-              <span class="arch-core-kicker">Intelligence Core</span>
-              <strong>PVOne.AI</strong>
-              <span>+ PV DataHub Lake</span>
+        <div class="core-grid">
+          <button type="button" class="core-card" data-module-open="pv-case-management">
+            <span class="core-task">Manage cases</span>
+            <div class="core-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
             </div>
-            <div class="arch-ring" id="arch-nodes"></div>
-          </div>
+            <h3>PV Case Management</h3>
+            <p>End-to-end intake, triage, follow-up, and E2B exchange on one traceable workflow.</p>
+            <span class="card-cta">View module &amp; example →</span>
+          </button>
 
-          <aside class="arch-detail" id="arch-detail" aria-live="polite">
-            <span class="detail-badge" id="detail-category">Core Module</span>
-            <h3 id="detail-title">PV Case Management</h3>
-            <p id="detail-desc"></p>
-            <div class="detail-meta">
-              <div>
-                <span class="meta-label">Primary Inputs</span>
-                <p id="detail-inputs"></p>
-              </div>
-              <div>
-                <span class="meta-label">Key Outputs</span>
-                <p id="detail-outputs"></p>
-              </div>
+          <button type="button" class="core-card" data-module-open="pv-reports">
+            <span class="core-task">Prepare reports</span>
+            <div class="core-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
             </div>
-            <a href="#modules" class="detail-link">Browse all modules →</a>
-          </aside>
+            <h3>PV Reports</h3>
+            <p>Periodic aggregate reports, ad hoc queries, quality oversight, and dossier publishing.</p>
+            <span class="card-cta">View module &amp; example →</span>
+          </button>
+
+          <button type="button" class="core-card" data-module-open="pv-signal">
+            <span class="core-task">Detect signals</span>
+            <div class="core-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            </div>
+            <h3>PV Signal</h3>
+            <p>Proactive signal detection, clinical review, analytics, and risk mitigation tracking.</p>
+            <span class="card-cta">View module &amp; example →</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Filterable Platform Modules -->
-    <section class="section section-alt" id="modules">
+    <!-- 14 CONNECTED MODULES EXPLORER (PLA-01, PLA-02, MOD-01..MOD-14) -->
+    <section class="section section-tint" id="platform">
       <div class="container">
         <div class="section-head section-head-row">
           <div>
-            <span class="section-kicker">Platform Suite</span>
-            <h2>Complete pharmacovigilance module ecosystem</h2>
-            <p>Filter the suite by operational domain to inspect each capability.</p>
+            <span class="section-kicker">Platform Explorer · 14 Modules</span>
+            <h2>One unified suite on PV DataHub</h2>
+            <p>Filter by group: Case Management (4), Reporting (5), Signal (4), and Shared Data (1). PVOne.AI spans all groups.</p>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filter modules by category">
-            <button type="button" class="filter-btn active" data-filter="all">All (11)</button>
-            <button type="button" class="filter-btn" data-filter="intake">Intake &amp; Cases</button>
-            <button type="button" class="filter-btn" data-filter="signal">Signal &amp; Risk</button>
-            <button type="button" class="filter-btn" data-filter="reporting">Reporting &amp; Compliance</button>
-            <button type="button" class="filter-btn" data-filter="data">Data &amp; Cloud</button>
+          <div class="filter-bar" role="group" aria-label="Filter 14 platform modules">
+            <button type="button" class="filter-btn active" data-mod-filter="all">All (14)</button>
+            <button type="button" class="filter-btn" data-mod-filter="case">Case Management (4)</button>
+            <button type="button" class="filter-btn" data-mod-filter="reporting">Reporting (5)</button>
+            <button type="button" class="filter-btn" data-mod-filter="signal">Signal (4)</button>
+            <button type="button" class="filter-btn" data-mod-filter="data">Shared Data (1)</button>
           </div>
         </div>
 
         <div class="module-grid" id="module-grid"></div>
+
+        <!-- Architecture Diagram Strip (PLA-02) -->
+        <div class="arch-strip" aria-label="Shared data architecture diagram">
+          <div class="arch-strip-label">Shared Foundation Architecture</div>
+          <div class="arch-strip-row">
+            <div class="arch-box"><strong>Case Management (4)</strong><span>Case Mgmt · Triage · Gateway · Portal</span></div>
+            <div class="arch-box"><strong>Reporting (5)</strong><span>Reports · Central · Quality · Publisher · Agreements</span></div>
+            <div class="arch-box"><strong>Signal (4)</strong><span>Signal · Risk Mgr · Analytics · Clinical</span></div>
+          </div>
+          <div class="arch-foundation">
+            <div class="foundation-pill">PV DataHub <span>(Common Data Foundation · Module 14)</span></div>
+            <div class="foundation-pill foundation-ai">PVOne.AI <span>(1 Intelligence Layer · Not counted as a module)</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- End-to-End PV Lifecycle Stepper -->
-    <section class="section" id="workflow">
+    <!-- 8 SAFETY & MEDICAL DOMAINS (HOM-05, SOL-01, DOM-01..DOM-08) -->
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">Solutions · 8 Domains</span>
+            <h2>Built for every safety and medical discipline</h2>
+            <p>Select a domain to see a synthetic real-world scenario, recommended starting product, and next action.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter domains by recommended product">
+            <button type="button" class="filter-btn active" data-dom-filter="all">All Domains (8)</button>
+            <button type="button" class="filter-btn" data-dom-filter="pv-case-management">Case Mgmt</button>
+            <button type="button" class="filter-btn" data-dom-filter="pv-signal">Signal</button>
+            <button type="button" class="filter-btn" data-dom-filter="pv-reports">Reports</button>
+            <button type="button" class="filter-btn" data-dom-filter="pv-quality">Quality</button>
+          </div>
+        </div>
+
+        <div class="domain-grid" id="domain-grid"></div>
+      </div>
+    </section>
+
+    <!-- PVOne.AI — HUMAN-IN-THE-LOOP GOVERNANCE (HOM-06, PVO-01..PVO-03) -->
+    <section class="section section-dark" id="pvone-ai">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">End-to-End Workflow</span>
-          <h2>From initial intake to regulatory submission</h2>
-          <p>Step through how the unified platform removes manual handoffs across global safety teams.</p>
+          <span class="section-kicker section-kicker-orange">PVOne.AI · 1 Intelligence Layer</span>
+          <h2>AI suggests. Safety experts decide.</h2>
+          <p>Every suggestion shows model version, confidence, and an auditable human review step across cases, reports, and signal evaluation.</p>
         </div>
 
-        <div class="stepper-shell">
-          <div class="stepper-tabs" id="stepper-tabs" role="tablist" aria-label="Pharmacovigilance Lifecycle Steps"></div>
-          <div class="stepper-panel" id="stepper-panel" role="tabpanel" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
+        <div class="ai-grid">
+          <div class="ai-trace-card">
+            <div class="trace-head">
+              <span class="trace-badge">Synthetic Governance Trace (PVO-03)</span>
+              <span class="trace-model">model: pvone-extract-v2.1</span>
+            </div>
+            <div class="trace-steps">
+              <div class="trace-row">
+                <span class="trace-k">1. Input</span>
+                <span class="trace-v">“Patient reported mild skin rash 48h after dose #2; follow-up pending.”</span>
+              </div>
+              <div class="trace-row trace-suggest">
+                <span class="trace-k">2. AI Suggestion</span>
+                <span class="trace-v">Suspected Event: <strong>Rash</strong> · Priority: <strong>Routine</strong> · Confidence: <code>0.89</code></span>
+              </div>
+              <div class="trace-row trace-human">
+                <span class="trace-k">3. Reviewer Action</span>
+                <span class="trace-v">Medical reviewer updates priority to <strong>Expedited</strong> after checking concomitant history.</span>
+              </div>
+              <div class="trace-row trace-final">
+                <span class="trace-k">4. Final Decision</span>
+                <span class="trace-v">Recorded with user ID, timestamp, original AI suggestion &amp; override reason.</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-demo-open data-demo-product="PVOne.AI">Request PVOne.AI Demo</button>
+          </div>
 
-    <!-- Deployment Models Toggle (SIAB vs Enterprise) -->
-    <section class="section section-dark" id="deployment">
-      <div class="container">
-        <div class="section-head section-head-center">
-          <span class="section-kicker section-kicker-light">Flexible Deployment</span>
-          <h2>Right-sized for emerging biotechs and global enterprises</h2>
-          <p>Start fast with <strong>Safety-in-a-Box (SIAB)</strong> or deploy the full modular enterprise suite across multi-region safety teams.</p>
-
-          <div class="toggle-group" role="group" aria-label="Deployment comparison">
-            <button type="button" class="toggle-btn active" data-deploy="both">Compare Both</button>
-            <button type="button" class="toggle-btn" data-deploy="siab">Safety-in-a-Box (SIAB)</button>
-            <button type="button" class="toggle-btn" data-deploy="enterprise">Unified Enterprise</button>
+          <div class="agent-box">
+            <div class="agent-head">
+              <h3>Approved Agent Directory</h3>
+              <div class="agent-tabs" role="group" aria-label="Filter AI agents by workflow">
+                <button type="button" class="agent-tab active" data-agent-filter="intake">Intake</button>
+                <button type="button" class="agent-tab" data-agent-filter="reporting">Reporting</button>
+                <button type="button" class="agent-tab" data-agent-filter="signal">Signal</button>
+              </div>
+            </div>
+            <div id="agent-list" class="agent-list"></div>
           </div>
         </div>
-
-        <div class="deploy-grid" id="deploy-grid">
-          <article class="deploy-card" data-tier="siab">
-            <div class="deploy-tag">Accelerated Launch</div>
-            <h3>Safety-in-a-Box (SIAB)</h3>
-            <p>Pre-configured cloud pharmacovigilance package designed for growing biotech, specialty pharma, and clinical-stage teams needing rapid operational readiness.</p>
-            <ul class="check-list">
-              <li>Unified case processing &amp; intake baseline</li>
-              <li>E2B regulatory gateway connectivity</li>
-              <li>Standardized aggregate reporting templates</li>
-              <li>Guided GVP-aligned configuration</li>
-            </ul>
-            <button type="button" class="btn btn-light btn-block" data-open-modal="demo">Discuss SIAB Fit</button>
-          </article>
-
-          <article class="deploy-card deploy-card-featured" data-tier="enterprise">
-            <div class="deploy-tag deploy-tag-accent">Full Unified Suite</div>
-            <h3>Enterprise Unified Platform</h3>
-            <p>Modular, cloud-native architecture tailored for global pharmaceutical organizations consolidating legacy safety systems onto a single data lake.</p>
-            <ul class="check-list">
-              <li>All 11 modules connected via PV DataHub</li>
-              <li>PVOne.AI automation across intake, triage &amp; analytics</li>
-              <li>PV Signal, Surveillance Suite &amp; Risk Manager (REMS)</li>
-              <li>Enterprise PV Quality &amp; global compliance governance</li>
-            </ul>
-            <button type="button" class="btn btn-primary btn-block" data-open-modal="demo">Request Enterprise Briefing</button>
-          </article>
-        </div>
       </div>
     </section>
 
-    <!-- Compliance & Governance Grid -->
-    <section class="section" id="compliance">
+    <!-- VALUE: BUILD VS. BUY & ILLUSTRATIVE ROI (HOM-07, VAL-01..VAL-08) -->
+    <section class="section" id="value">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">Governance &amp; Standards</span>
-          <h2>Engineered for regulated global safety operations</h2>
-          <p>Structured processes supporting regulatory reporting obligations, risk mitigation programs, and inspection readiness.</p>
+          <span class="section-kicker">Business Value · Build vs. Buy</span>
+          <h2>Transparent ownership economics, zero unapproved claims</h2>
+          <p>Compare custom internal builds against a unified subscription. Only approved metrics appear; the calculator uses your inputs.</p>
         </div>
 
-        <div class="compliance-grid">
-          <div class="comp-card">
-            <span class="comp-code">E2B</span>
-            <h3>Electronic Case Exchange</h3>
-            <p>Structured inbound and outbound safety report exchange managed through PV Gateway with tracking and acknowledgment visibility.</p>
+        <div class="value-grid">
+          <div class="bvb-card">
+            <h3>Build vs. Buy Snapshot</h3>
+            <table class="bvb-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Custom Build</th>
+                  <th>RxLogix Unified</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Staffing &amp; Maintenance</td>
+                  <td>Dedicated internal team</td>
+                  <td>Managed platform upgrades</td>
+                </tr>
+                <tr>
+                  <td>Validation &amp; Compliance</td>
+                  <td>Re-validated per change</td>
+                  <td>Structured release controls</td>
+                </tr>
+                <tr>
+                  <td>Data &amp; AI Operations</td>
+                  <td>Fragmented connectors</td>
+                  <td>Shared PV DataHub + PVOne.AI</td>
+                </tr>
+                <tr>
+                  <td>Duplicate Work</td>
+                  <td>Manual exports across tools</td>
+                  <td>Single source of safety truth</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="comp-card">
-            <span class="comp-code">PBRER / DSUR</span>
-            <h3>Aggregate Safety Reports</h3>
-            <p>Coordinated authoring, scheduling, and publishing workflows for PBRER, DSUR, and PSUR submissions inside PV Reports &amp; PV Publisher.</p>
-          </div>
-          <div class="comp-card">
-            <span class="comp-code">GVP &amp; REMS</span>
-            <h3>Risk Management Programs</h3>
-            <p>Structured planning, milestone monitoring, and effectiveness tracking aligned with GVP and FDA REMS requirements via PV Risk Manager.</p>
-          </div>
-          <div class="comp-card">
-            <span class="comp-code">QA</span>
-            <h3>Quality &amp; Audit Readiness</h3>
-            <p>Centralized compliance tracking, CAPA workflows, and traceability across safety operations powered by PV Compliance Suite and PV Quality.</p>
+
+          <div class="roi-card">
+            <div class="roi-head">
+              <h3>Illustrative ROI Formula (VAL-05)</h3>
+              <span class="stage-pill stage-pill-light">Your Inputs</span>
+            </div>
+            <div class="roi-inputs">
+              <label>
+                <span>Estimated Annual Benefit (USD)</span>
+                <input type="number" id="roi-benefit" value="150" min="0" step="10" />
+              </label>
+              <label>
+                <span>Estimated Annual Cost (USD)</span>
+                <input type="number" id="roi-cost" value="100" min="0" step="10" />
+              </label>
+            </div>
+            <div class="roi-output" aria-live="polite">
+              <span class="roi-out-label">Calculated ROI</span>
+              <strong id="roi-result">50%</strong>
+              <span class="roi-formula">(Benefit − Cost) / Cost × 100 · Synthetic example</span>
+            </div>
+            <p class="roi-error" id="roi-error" hidden>Please enter non-negative numbers. Zero cost displays Unavailable.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA Band -->
-    <section class="cta-band">
-      <div class="container cta-inner">
-        <div>
-          <h2>Ready to unify your pharmacovigilance workflow?</h2>
-          <p>Explore the interactive briefing flow or review the public module catalog.</p>
+    <!-- INTERACT HUB (HOM-10, RES-01..RES-08, USA-07, USA-09, USA-14) -->
+    <section class="section section-tint" id="interact">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">Interact Hub</span>
+            <h2>Play recordings, explore case studies &amp; upcoming events</h2>
+            <p>Browse by content format first — find a signal detection recording without knowing module names.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter Interact content">
+            <button type="button" class="filter-btn active" data-res-filter="all">All</button>
+            <button type="button" class="filter-btn" data-res-filter="Webinar">Webinars</button>
+            <button type="button" class="filter-btn" data-res-filter="Case Study">Case Studies</button>
+            <button type="button" class="filter-btn" data-res-filter="Event">Events</button>
+            <button type="button" class="filter-btn" data-res-filter="Podcast">Podcasts</button>
+          </div>
         </div>
-        <div class="cta-actions">
-          <button type="button" class="btn btn-light btn-lg" data-open-modal="demo">Open Briefing Preview</button>
-          <a href="#top" class="btn btn-outline-light btn-lg">Back to Top</a>
+
+        <div class="interact-grid" id="interact-grid"></div>
+      </div>
+    </section>
+
+    <!-- COMPANY, GLOBAL TRUST & CLOSING CTA (HOM-08, HOM-11, COM-01..COM-06) -->
+    <section class="section" id="company">
+      <div class="container">
+        <div class="company-banner">
+          <div>
+            <span class="section-kicker">Company &amp; Trust Center</span>
+            <h2>See the unified platform tailored to your safety team</h2>
+            <p>No newsletter popups, no mandatory account, no clutter. Pick your module and request a focused walkthrough.</p>
+          </div>
+          <div class="company-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-demo-open>Request a Demo</button>
+            <button type="button" class="btn btn-outline btn-lg" id="open-safety">Safety Reporting</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER (NAV-05) -->
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-brand">
+      <div>
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
-              <rect width="32" height="32" rx="8" fill="#0F294A"/>
-              <path d="M9 11.5h6.5a3.5 3.5 0 0 1 0 7H9v-7Z" stroke="#38BDF8" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M13 18.5 18 23.5M18 11.5l5 12M23 11.5l-5 12" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+              <rect width="36" height="36" rx="8" fill="#E85D04"/>
+              <path d="M9.5 11.5h7.2a4.1 4.1 0 0 1 0 8.2H9.5v-8.2Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M14.2 19.7 19.4 25M20 11.5l6.5 13.5M26.5 11.5 20 25" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-          <span class="brand-text">RxLogix<span class="brand-sub">Concept Showcase</span></span>
+          <span class="brand-word footer-word">Rx<span>Logix</span></span>
         </div>
-        <p class="footer-note">
-          Independent frontend design concept created using publicly available product information from <code>rxlogix.com</code>. Not an official RxLogix production site.
-        </p>
+        <p class="footer-note">Concept prototype built from the public brief and <code>RxLogix_Website_Requirements.xlsx</code>. Uses synthetic sample data only.</p>
       </div>
-
       <div>
         <h4>Platform</h4>
         <ul>
-          <li><a href="#architecture">Unified Architecture</a></li>
-          <li><a href="#modules">PVOne.AI Modules</a></li>
-          <li><a href="#workflow">PV Lifecycle</a></li>
+          <li><a href="#core-products">3 Core Products</a></li>
+          <li><a href="#platform">14 Connected Modules</a></li>
+          <li><a href="#pvone-ai">PVOne.AI</a></li>
+          <li><a href="#solutions">8 Domains</a></li>
         </ul>
       </div>
-
       <div>
-        <h4>Governance</h4>
+        <h4>Resources</h4>
         <ul>
-          <li><a href="#deployment">Safety-in-a-Box</a></li>
-          <li><a href="#compliance">GVP &amp; FDA REMS</a></li>
-          <li><a href="#compliance">E2B &amp; Aggregate Reports</a></li>
+          <li><a href="#value">Build vs. Buy &amp; ROI</a></li>
+          <li><a href="#interact">Webinars &amp; Recordings</a></li>
+          <li><a href="#company">About &amp; Contact</a></li>
+          <li><button type="button" class="footer-link-btn" data-demo-open>Careers &amp; Partners</button></li>
         </ul>
       </div>
-
       <div>
-        <h4>Concept Notice</h4>
-        <p class="footer-note">No backend data collection or live submissions are active on this demo page. Designed for responsive review on desktop and mobile.</p>
+        <h4>Trust &amp; Governance</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="open-cookies">Privacy &amp; Cookie Choices</button></li>
+          <li><button type="button" class="footer-link-btn" id="open-safety-footer">Safety Reporting Handoff</button></li>
+          <li><a href="#value">Trust Center Overview</a></li>
+        </ul>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>RxLogix Unified Safety Platform — Interactive Concept Prototype</span>
-      <span>Built with HTML5, CSS3 &amp; Vanilla JS</span>
+      <span>RxLogix Unified Safety Platform — Design &amp; Frontend Concept</span>
+      <span>HTML5 · CSS3 · Vanilla JS · Zero External Tracking</span>
     </div>
   </footer>
 
-  <!-- Interactive Briefing Modal -->
-  <div class="modal-backdrop" id="demo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
+  <!-- MODULE / DOMAIN DETAIL DRAWER -->
+  <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dm-title">
+    <div class="modal-card modal-wide">
       <div class="modal-head">
         <div>
-          <span class="section-kicker">Interactive Preview</span>
-          <h3 id="modal-title">Request a Unified Platform Briefing</h3>
+          <span class="detail-crumb" id="dm-crumb">Home / Platform</span>
+          <h3 id="dm-title">Module Title</h3>
         </div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">×</button>
+        <button type="button" class="modal-close" data-close-modal="detail-modal" aria-label="Close detail dialog">×</button>
       </div>
-      <form id="demo-form" novalidate>
-        <div class="form-row">
-          <label for="f-name">Full Name</label>
-          <input id="f-name" name="name" type="text" placeholder="Dr. Priya Nair" required />
-        </div>
-        <div class="form-row">
-          <label for="f-email">Work Email</label>
-          <input id="f-email" name="email" type="email" placeholder="name@company.com" required />
-        </div>
-        <div class="form-row">
-          <label for="f-focus">Primary Module Interest</label>
-          <select id="f-focus" name="focus">
-            <option>Full Unified Suite (PVOne.AI)</option>
-            <option>PV Case Management &amp; PV Central</option>
-            <option>PV Gateway (E2B Exchange)</option>
-            <option>PV Signal &amp; Surveillance Suite</option>
-            <option>PV Reports &amp; PV Publisher</option>
-            <option>Safety-in-a-Box (SIAB)</option>
-          </select>
-        </div>
-        <p class="form-hint">Concept preview only: submitting validates the form locally and does not send external data.</p>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary">Preview Confirmation</button>
-        </div>
-      </form>
-      <div class="form-success" id="demo-success" hidden>
-        <div class="success-icon" aria-hidden="true">✓</div>
-        <h4>Briefing request validated (demo mode)</h4>
-        <p id="demo-success-msg"></p>
-        <button type="button" class="btn btn-primary" id="modal-done">Done</button>
+      <div id="dm-body" class="dm-body"></div>
+      <div class="modal-actions modal-actions-split">
+        <button type="button" class="btn btn-ghost" data-close-modal="detail-modal">Close</button>
+        <button type="button" class="btn btn-primary" id="dm-demo-btn">Request a Demo</button>
       </div>
     </div>
   </div>
 
+  <!-- SITE SEARCH MODAL (UTI-01, USA-08) -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="srch-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="srch-title">Search RxLogix</h3>
+        <button type="button" class="modal-close" data-close-modal="search-modal" aria-label="Close search">×</button>
+      </div>
+      <label class="sr-only" for="search-input">Search modules, domains, abbreviations</label>
+      <input id="search-input" class="search-input" type="search" placeholder="Try: PVR, PVCM, aggregate reporting, PV Reprots..." autocomplete="off" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- FILM / WEBINAR PLAYER MODAL (HOM-02, RES-03) -->
+  <div class="modal-backdrop" id="film-modal" hidden role="dialog" aria-modal="true" aria-labelledby="film-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker" id="film-kicker">On-Demand Recording</span>
+          <h3 id="film-title">RxLogix Unified Safety Platform Overview</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="film-modal" aria-label="Close player">×</button>
+      </div>
+      <div class="player-box">
+        <div class="player-screen">
+          <div class="player-caption" id="player-caption">Captions enabled · Press Play to step through the 90-second concept storyboard.</div>
+          <div class="player-progress"><div class="player-bar" id="player-bar"></div></div>
+        </div>
+        <div class="player-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="player-toggle">▶ Play</button>
+          <button type="button" class="btn btn-outline btn-sm" id="caption-toggle" aria-pressed="true">CC: On</button>
+          <span class="player-time" id="player-time">00:00 / 01:30</span>
+        </div>
+      </div>
+      <details class="transcript-box" open>
+        <summary>Full Transcript (Accessible Fallback)</summary>
+        <p id="film-transcript"></p>
+      </details>
+    </div>
+  </div>
+
+  <!-- REQUEST A DEMO MODAL (DEM-01..DEM-04, USA-10) -->
+  <div class="modal-backdrop" id="demo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="demo-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker" data-i18n="demo_kicker">1-Click Request</span>
+          <h3 id="demo-title" data-i18n="demo_title">Request a Demo</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="demo-modal" aria-label="Close demo form">×</button>
+      </div>
+      <form id="demo-form" novalidate>
+        <div class="form-row">
+          <label for="d-name" data-i18n="lbl_name">Full Name *</label>
+          <input id="d-name" name="name" type="text" autocomplete="name" required />
+          <span class="field-error" id="err-name" hidden></span>
+        </div>
+        <div class="form-row">
+          <label for="d-email" data-i18n="lbl_email">Work Email *</label>
+          <input id="d-email" name="email" type="email" autocomplete="email" required />
+          <span class="field-error" id="err-email" hidden></span>
+        </div>
+        <div class="form-row">
+          <label for="d-org" data-i18n="lbl_org">Organization *</label>
+          <input id="d-org" name="org" type="text" autocomplete="organization" required />
+          <span class="field-error" id="err-org" hidden></span>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="d-country" data-i18n="lbl_country">Country *</label>
+            <select id="d-country" name="country">
+              <option>United States</option>
+              <option>India</option>
+              <option>Japan</option>
+              <option>United Kingdom</option>
+              <option>Germany</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="d-product" data-i18n="lbl_product">Product Interest</label>
+            <select id="d-product" name="product"></select>
+          </div>
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" id="d-consent" />
+          <span>Optional: Send me product updates &amp; event invitations.</span>
+        </label>
+        <p class="form-hint">Do not upload files or enter patient/clinical data. Concept preview stores nothing externally.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="demo-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="demo-submit-btn" data-i18n="cta_submit">Submit Request</button>
+        </div>
+      </form>
+      <div class="form-success" id="demo-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h4>Demo request recorded (local preview)</h4>
+        <p>Reference ID: <code id="demo-ref"></code></p>
+        <p id="demo-receipt-msg"></p>
+        <button type="button" class="btn btn-primary" data-close-modal="demo-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY & COOKIE PREFERENCES MODAL (UTI-03) -->
+  <div class="modal-backdrop" id="cookie-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cookie-title">Privacy &amp; Cookie Choices</h3>
+        <button type="button" class="modal-close" data-close-modal="cookie-modal" aria-label="Close privacy preferences">×</button>
+      </div>
+      <p class="modal-copy">Essential browsing, recordings, and Request a Demo always work even if optional analytics are declined.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cookie-reject">Reject Optional</button>
+        <button type="button" class="btn btn-primary" id="cookie-accept">Accept Optional</button>
+      </div>
+      <p class="form-hint" id="cookie-status" style="margin-top:12px;">Current status: Optional tracking declined.</p>
+    </div>
+  </div>
+
+  <!-- SAFETY REPORTING HANDOFF MODAL (UTI-04) -->
+  <div class="modal-backdrop" id="safety-modal" hidden role="dialog" aria-modal="true" aria-labelledby="safety-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="safety-title">Safety Reporting Handoff</h3>
+        <button type="button" class="modal-close" data-close-modal="safety-modal" aria-label="Close safety reporting info">×</button>
+      </div>
+      <p class="modal-copy">Adverse event and patient safety reports bypass marketing forms completely. On a production deployment, this routes directly to trained pharmacovigilance staff under restricted procedures with zero case details sent to analytics.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close-modal="safety-modal">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
