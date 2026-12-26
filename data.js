@@ -104,7 +104,7 @@ window.RX_MODULES = [
   {
     id: "pv-clinical", code: "MOD-13", group: "signal", groupLabel: "Signal", core: false,
     name: "PV Clinical", alias: ["clinical trial", "study safety"],
-    summary: "Streamline clinical trial safety review across study groups.",
+    summary: "Organize clinical trial safety review across study groups.",
     exampleTitle: "Synthetic Trial Review (MOD-13)",
     example: "Event: Transient dizziness → Study Group: Phase III Arm B → Review Question: Causality vs. baseline cohort.",
     aiUse: "Summarizes prior similar events for the medical monitor."
@@ -168,11 +168,11 @@ window.RX_AGENTS = {
 // Interact Hub Items (RES-01..RES-08, USA-07, USA-14)
 window.RX_INTERACT = [
   { id: "web-signal", type: "Webinar", date: "Recorded · 01:30 preview", action: "Watch Recording", isMedia: true,
-    title: "Modernizing Signal Detection with PVOne.AI",
+    title: "Running Signal Detection with PVOne.AI",
     summary: "See how safety teams move from raw alerts to documented dispositions with human-in-the-loop review.",
-    transcript: "Welcome to Modernizing Signal Detection with PVOne.AI. In this session, we trace a synthetic product-event alert from PV DataHub directly into PV Signal, review the AI-prioritized evidence bundle, and record the safety scientist's final disposition with complete audit traceability." },
+    transcript: "Welcome to Running Signal Detection with PVOne.AI. In this session, we trace a synthetic product-event alert from PV DataHub directly into PV Signal, review the AI-prioritized evidence bundle, and record the safety scientist's final disposition with complete audit traceability." },
   { id: "web-reports", type: "Webinar", date: "Upcoming · Live Q&A", action: "Register", isMedia: false,
-    title: "Streamlining PBRER, DSUR & PSUR Authoring",
+    title: "Organizing PBRER, DSUR & PSUR Authoring",
     summary: "Live walkthrough comparing fragmented spreadsheets with unified PV Reports and PV Publisher workflows." },
   { id: "cs-unified", type: "Case Study", date: "Synthetic Example", action: "View Summary", isMedia: false,
     title: "Consolidating Legacy Safety Tools onto PV DataHub",

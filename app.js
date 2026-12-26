@@ -259,6 +259,8 @@
 
   // Open Demo Modal with preselected product (DEM-01..DEM-04, USA-10)
   function openDemoModal(product = "Full Unified Suite") {
+    demoSubmittedRef = null;
+    demoSubmitBtn.disabled = false;
     document.getElementById("demo-form").hidden = false;
     document.getElementById("demo-success").hidden = true;
     if ([...dProduct.options].some((o) => o.value === product)) dProduct.value = product;
@@ -398,8 +400,11 @@
 
   // Demo Form Validation & Duplicate Prevention (DEM-02, DEM-03, DEM-04, USA-10)
   const demoForm = document.getElementById("demo-form");
+  const demoSubmitBtn = document.getElementById("demo-submit-btn");
+  let demoSubmittedRef = null;
   demoForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (demoSubmittedRef) { return; }
     const nameEl = document.getElementById("d-name");
     const emailEl = document.getElementById("d-email");
     const orgEl = document.getElementById("d-org");
@@ -415,8 +420,12 @@
     const firstInvalid = [nameEl, emailEl, orgEl].find((el, i) => !document.getElementById(["err-name", "err-email", "err-org"][i]).hidden);
     if (firstInvalid) { firstInvalid.focus(); return; }
 
-    const ref = "RXL-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-    document.getElementById("demo-ref").textContent = ref;
+    demoSubmitBtn.disabled = true;
+    const rand = window.crypto?.getRandomValues
+      ? Array.from(window.crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase()
+      : Math.random().toString(36).slice(2, 8).toUpperCase();
+    demoSubmittedRef = "RXL-" + rand;
+    document.getElementById("demo-ref").textContent = demoSubmittedRef;
     document.getElementById("demo-receipt-msg").textContent = `Product context: ${dProduct.value} · Territory: ${document.getElementById("d-country").value}. No external data transmitted.`;
     demoForm.hidden = true;
     document.getElementById("demo-success").hidden = false;
